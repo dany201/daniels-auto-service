@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daniel’s Auto Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(#0d0d0d, #1f1f1f);
+      color: white;
+      text-align: center;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h1 { color: #28a745; }
+
+    .card {
+      background: #1c1c1c;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 6px;
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    .btn {
+      display: block;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .whatsapp { background: #25D366; }
+    .review { background: #444; }
+    .call { background: #007bff; }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Daniel’s Auto Service</h1>
+  <p>📍 318 W 19th St, Richmond, VA</p>
+  <p>🕒 8:30 AM – 6:00 PM</p>
+
+  <div class="card">
+    <h3>📅 Book Appointment</h3>
+
+    <form onsubmit="sendToWhatsApp(); return false;">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <input type="date" id="date" required>
+
+      <select id="service">
+        <option>Oil Change</option>
+        <option>Suspension</option>
+        <option>Brakes</option>
+        <option>Diagnostics</option>
+        <option>Other</option>
+      </select>
+
+      <textarea id="details" placeholder="Describe your issue"></textarea>
+
+      <button type="submit">Book via WhatsApp</button>
+    </form>
+
+    <a class="btn whatsapp" href="https://wa.me/18047748989" target="_blank">
+      💬 Chat on WhatsApp
+    </a>
+
+    <a class="btn call" href="tel:8047748989">
+      📞 Call Now
+    </a>
+
+    <a class="btn review" href="https://g.page/r/CeFZoHeExAvVEBE/review" target="_blank">
+      ⭐ Leave a Review
+    </a>
+
+  </div>
+</div>
+
+<script>
+function sendToWhatsApp() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let date = document.getElementById("date").value;
+  let service = document.getElementById("service").value;
+  let details = document.getElementById("details").value;
+
+  let message = `New Appointment Request:
+Name: ${name}
+Phone: ${phone}
+Date: ${date}
+Service: ${service}
+Details: ${details}`;
+
+  let url = "https://wa.me/18047748989?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
