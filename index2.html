@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daniel’s Auto Service - Appointment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; background:#0d0d0d; color:#fff; text-align:center; }
+    .box {
+      background:#1c1c1c; padding:20px; border-radius:12px;
+      width:90%; max-width:420px; margin:auto;
+      box-shadow:0 0 10px rgba(0,0,0,0.5);
+    }
+    input, select, textarea {
+      width:100%; padding:12px; margin:10px 0;
+      border:none; border-radius:6px;
+    }
+    button {
+      background:#28a745; color:#fff;
+      padding:14px; border:none; border-radius:6px;
+      font-size:16px; width:100%;
+    }
+    h2 { margin-top:20px; }
+  </style>
+</head>
+<body>
+
+<h2>Daniel’s Auto Service</h2>
+<p>📅 Book Your Appointment</p>
+<p>🕒 Hours: 8:30 AM – 6:00 PM</p>
+
+<div class="box">
+  <form action="mailto:Danielsautorepair22@gmail.com" method="post" enctype="text/plain">
+    
+    <input type="text" name="Name" placeholder="Full Name" required>
+    
+    <input type="tel" name="Phone" placeholder="Phone Number" required>
+    
+    <input type="date" name="Date" required>
+    
+    <select name="Service">
+      <option>Oil Change</option>
+      <option>Suspension</option>
+      <option>Brakes</option>
+      <option>Diagnostics</option>
+      <option>Other</option>
+    </select>
+
+    <textarea name="Details" placeholder="Describe your issue"></textarea>
+
+    <button type="submit">Book Appointment</button>
+  </form>
+</div>
+
+<p style="margin-top:20px;">⭐ Leave us a review:</p>
+<a href="https://g.page/r/CeFZoHeExAvVEBE/review" style="color:#28a745;">
+  Click here to review us
+</a>
+
+</body>
+</html>
