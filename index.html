@@ -42,6 +42,32 @@
     "opens": "08:30",
     "closes": "18:00"
   }],
+  "specialOpeningHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Thursday",
+      "opens": "08:30",
+      "closes": "12:00",
+      "validFrom": "2026-12-24",
+      "validThrough": "2026-12-24"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": "00:00",
+      "closes": "00:00",
+      "validFrom": "2026-12-25",
+      "validThrough": "2026-12-25"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "00:00",
+      "closes": "00:00",
+      "validFrom": "2026-12-26",
+      "validThrough": "2026-12-26"
+    }
+  ],
   "sameAs": ["https://g.page/r/CeFZoHeExAvVEBE/review"]
 }
 </script>
@@ -178,6 +204,37 @@
   .btn-dark{background:var(--ink); color:#fff}
   .btn-outline{background:transparent; color:var(--text); border-color:var(--line)}
   @media (prefers-color-scheme: dark){ .btn-outline{color:#fff} }
+
+  /* Holiday banner */
+  .holiday-banner{background:var(--gold); color:#141518; border-bottom:1px solid #d99e00}
+  .holiday-banner-in{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:11px 0}
+  .holiday-tag{
+    display:inline-flex; align-items:center; background:#141518; color:#fff;
+    font-family:"Barlow Condensed", sans-serif; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    font-size:.92rem; line-height:1; padding:7px 10px 6px; border-radius:999px; white-space:nowrap;
+  }
+  .holiday-text{font-weight:700; font-size:.98rem; line-height:1.35}
+  .holiday-text strong{font-weight:800}
+  @media (max-width:520px){ .holiday-text{font-size:.93rem} }
+
+  .holiday-box{
+    margin-top:18px; background:#fff8e1; border:1px solid #ecd27f; border-radius:12px; padding:16px;
+  }
+  @media (prefers-color-scheme: dark){ .holiday-box{background:#2b240e; border-color:#6b5a1e} }
+  .holiday-box h4{
+    margin:0 0 10px; font-family:"Barlow Condensed", sans-serif; font-size:1.25rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:.02em; line-height:1.1; display:flex; align-items:center; gap:8px;
+  }
+  .holiday-box h4::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--gold); flex:0 0 10px; box-shadow:0 0 0 3px rgba(245,179,1,.22)}
+  .holiday-list{list-style:none; margin:0; padding:0; font-size:.99rem}
+  .holiday-list li{display:flex; justify-content:space-between; gap:14px; padding:7px 0; border-bottom:1px solid rgba(0,0,0,.08)}
+  @media (prefers-color-scheme: dark){ .holiday-list li{border-bottom-color:rgba(255,255,255,.12)} }
+  .holiday-list li:last-child{border-bottom:0; padding-bottom:0}
+  .holiday-list li:first-child{padding-top:0}
+  .holiday-list .h-day{font-weight:600}
+  .holiday-list .h-time{font-weight:700; text-align:right; white-space:nowrap}
+  .holiday-list .h-time.closed{color:var(--red)}
+  .holiday-note{margin:10px 0 0; font-size:.92rem; color:var(--muted); font-weight:500}
 
   /* Quick facts */
   .facts{background:var(--ink-2); color:#fff; border-top:1px solid #2b2e35}
@@ -344,6 +401,13 @@
   </div>
 </header>
 
+<div class="holiday-banner" role="note" aria-label="Holiday hours">
+  <div class="wrap holiday-banner-in">
+    <span class="holiday-tag" data-en="Holiday Hours" data-es="Horario de Navidad">Holiday Hours</span>
+    <span class="holiday-text" data-en="Thu Dec 24: 8:30am–12:00pm · Fri Dec 25 &amp; Sat Dec 26: Closed · Back Mon Dec 28" data-es="Jue 24 dic: 8:30am–12:00pm · Vie 25 y sáb 26 dic: Cerrado · Regresamos lun 28 dic">Thu Dec 24: 8:30am–12:00pm · Fri Dec 25 &amp; Sat Dec 26: Closed · Back Mon Dec 28</span>
+  </div>
+</div>
+
 <main id="top">
 
   <!-- HERO -->
@@ -502,6 +566,7 @@
         <p>Atendemos a nuestros clientes en español, con la misma inspección honesta y precio claro. Llámanos o escríbenos por WhatsApp para tu cita.</p>
         <p class="svc-line">Aceite · Frenos · Suspensión · Diagnóstico</p>
         <p>Lunes a viernes · 8:30am–6:00pm · 318 W 19th St, Richmond, VA</p>
+        <p><strong>Horario de Navidad:</strong> jue 24 dic 8:30am–12:00pm · vie 25 y sáb 26 dic cerrado · regresamos lun 28 dic.</p>
       </div>
       <div class="spanish-ctas">
         <a class="btn btn-white" href="tel:+18047748989">Llamar — (804) 774-8989</a>
@@ -531,6 +596,30 @@
               <tr data-day="6"><td data-en="Saturday" data-es="Sábado">Saturday</td><td class="closed" data-en="Closed" data-es="Cerrado">Closed</td></tr>
               <tr data-day="0"><td data-en="Sunday" data-es="Domingo">Sunday</td><td class="closed" data-en="Closed" data-es="Cerrado">Closed</td></tr>
             </table>
+
+            <div class="holiday-box" aria-label="Christmas holiday hours">
+              <h4 data-en="Christmas hours" data-es="Horario de Navidad">Christmas hours</h4>
+              <ul class="holiday-list">
+                <li>
+                  <span class="h-day" data-en="Thu, Dec 24" data-es="Jue, 24 de diciembre">Thu, Dec 24</span>
+                  <span class="h-time">8:30am – 12:00pm</span>
+                </li>
+                <li>
+                  <span class="h-day" data-en="Fri, Dec 25" data-es="Vie, 25 de diciembre">Fri, Dec 25</span>
+                  <span class="h-time closed" data-en="Closed" data-es="Cerrado">Closed</span>
+                </li>
+                <li>
+                  <span class="h-day" data-en="Sat, Dec 26" data-es="Sáb, 26 de diciembre">Sat, Dec 26</span>
+                  <span class="h-time closed" data-en="Closed" data-es="Cerrado">Closed</span>
+                </li>
+                <li>
+                  <span class="h-day" data-en="Mon, Dec 28" data-es="Lun, 28 de diciembre">Mon, Dec 28</span>
+                  <span class="h-time" data-en="Back · 8:30am – 6:00pm" data-es="Regresamos · 8:30am – 6:00pm">Back · 8:30am – 6:00pm</span>
+                </li>
+              </ul>
+              <p class="holiday-note" data-en="Open Christmas Eve morning only — until noon. Need service before your trip? Book early this week." data-es="La víspera de Navidad abrimos solo en la mañana — hasta el mediodía. ¿Necesitas servicio antes de tu viaje? Reserva temprano esta semana.">Open Christmas Eve morning only — until noon. Need service before your trip? Book early this week.</p>
+            </div>
+
             <p class="addr">Daniel's Auto Service<small>318 W 19th St, Richmond, VA</small></p>
             <div class="visit-actions">
               <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=318+W+19th+St+Richmond+VA" target="_blank" rel="noopener">
@@ -678,12 +767,34 @@
     var now = richmondNow();
     var day = now.getDay(); // 0 Sun .. 6 Sat
     var mins = now.getHours() * 60 + now.getMinutes();
-    var open = day >= 1 && day <= 5 && mins >= 510 && mins < 1080; // 8:30 = 510, 18:00 = 1080
+    var month = now.getMonth(); // 11 = December
+    var date = now.getDate();
+    var isDec = month === 11;
+    var isHolidayClosed = isDec && (date === 25 || date === 26);
+    var isChristmasEve = isDec && date === 24;
+    var open;
+    var closeLabelEn = '6:00pm';
+    var closeLabelEs = '6:00pm';
+    if (isHolidayClosed){
+      open = false;
+    } else if (isChristmasEve){
+      open = mins >= 510 && mins < 720; // Dec 24: 8:30am–12:00pm only
+      closeLabelEn = '12:00pm';
+      closeLabelEs = '12:00pm';
+    } else {
+      open = day >= 1 && day <= 5 && mins >= 510 && mins < 1080; // 8:30 = 510, 18:00 = 1080
+    }
     dot.className = 'dot ' + (open ? 'open' : 'closed');
     if (lang === 'es'){
-      txt.textContent = open ? 'Abierto ahora · hasta las 6:00pm' : 'Cerrado ahora · Lun–Vie 8:30am–6:00pm';
+      if (isHolidayClosed) txt.textContent = 'Cerrado por Navidad · Regresamos lun 28 dic';
+      else if (open) txt.textContent = 'Abierto ahora · hasta las ' + closeLabelEs;
+      else if (isChristmasEve) txt.textContent = 'Cerrado ahora · Hoy 24 dic: 8:30am–12:00pm';
+      else txt.textContent = 'Cerrado ahora · Lun–Vie 8:30am–6:00pm';
     } else {
-      txt.textContent = open ? 'Open now · until 6:00pm' : 'Closed now · Mon–Fri 8:30am–6:00pm';
+      if (isHolidayClosed) txt.textContent = 'Closed for Christmas · Back Mon Dec 28';
+      else if (open) txt.textContent = 'Open now · until ' + closeLabelEn;
+      else if (isChristmasEve) txt.textContent = 'Closed now · Today Dec 24: 8:30am–12:00pm';
+      else txt.textContent = 'Closed now · Mon–Fri 8:30am–6:00pm';
     }
     // Highlight today's row in the hours table
     var rows = document.querySelectorAll('table.hours tr[data-day]');
